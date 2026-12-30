@@ -1,0 +1,853 @@
+!DOCTYPE html
+html lang=idhead
+meta charset=utf-8
+meta name=viewport content=width=device-width, initial-scale=1
+titleAdmin - Cai Sereh Bang Ninotitle
+link rel=preconnect href=httpsfonts.googleapis.com
+link rel=preconnect href=httpsfonts.gstatic.com crossorigin
+link href=httpsfonts.googleapis.comcss2family=Gabaritowght@400;600;800&family=Courier+Primewght@400;700&display=swap rel=stylesheet
+script src=httpscdnjs.cloudflare.comajaxlibsqrcodejs1.0.0qrcode.min.js integrity=sha512-CNgIRecGo7nphbeZ04Sc13ka07paqdeTu0WR1IM4kNcpmBAUSHSQX0FslNhTDadL4O5SAGapGt4FodqL8My0mA== crossorigin=anonymous referrerpolicy=no-referrerscript
+style
+root{
+  --ink#2A0F0C; --sky#FFF1C9; --paper#FFFCF3; --mut#6B4A3F; --yel#FFC83A; --amber#8A4B00;
+  --rasp#C8202B; --mint#1B7F4B; --proc#1F5FA8; --linergba(42,15,12,.22);
+  --merahvar(--rasp); --hijauvar(--mint);
+  --patrgba(255,200,58,.22);  aksen pola latar kuning khas toko (--yel) dengan opasitas rendah 
+  --fGabarito,Trebuchet MS,Segoe UI,sans-serif; --rCourier Prime,Courier New,monospace;
+}
+{box-sizingborder-box}
+ Pola latar diadaptasi dari
+   From Uiverse.io by uiverse-astronaut - httpsuiverse.iouiverse-astronautstale-chicken-35
+   MIT License, Copyright (c) uiverse-astronaut (Astronaut)
+   Warna aslinya (pink muda di atas ungu pucat) diganti warna tema toko motif diagonal kuning keemasan (--pat)
+   di atas krem (--sky), menyerupai motif taplak meja warung agar tidak lagi terasa flat. 
+body{margin0;colorvar(--ink);font-familyvar(--f);font-size15px;line-height1.4;
+  background linear-gradient(45deg, var(--pat) 25%, transparent 25%) -50px 0,
+        linear-gradient(-45deg, var(--pat) 25%, transparent 25%) -50px 0,
+        linear-gradient(45deg, transparent 75%, var(--pat) 75%) -50px 0,
+        linear-gradient(-45deg, transparent 75%, var(--pat) 75%) -50px 0;
+  background-color var(--sky);
+  background-size 14px 56px}
+button{cursorpointer;font-familyinherit}
+focus-visible{outline3px solid #2A6BFF;outline-offset2px}
+.top focus-visible{outline-color#fff}
+.hid{displaynone}
+
+ ---------- tombol ---------- 
+ From Uiverse.io by hakemdamer222 - httpsuiverse.iohakemdamer222funny-ape-73
+   MIT License, Copyright (c) hakemdamer222 (Abdulhakem) 
+.btn{--b1#FFB65C;--b2#F28500;--glow#F28500;
+  padding10px 16px;font-weight700;font-size14px;colorvar(--ink);cursorpointer;
+  background-imagelinear-gradient(var(--b1),var(--b2));
+  border2px solid rgb(50,50,50);border-bottom5px solid rgb(50,50,50);border-radius.7rem;
+  box-shadow0 1px 6px 0 var(--glow);transformtranslate(0,-3px);
+  transition.2s;transition-timing-functionlinear}
+.btnactive{transformtranslate(0,0);border-bottom-width2px}
+.btndisabled{opacity.5;cursordefault}
+.btn.full{width100%;padding13px}
+.btn.sm{padding6px 12px;font-size13px}
+.btn.sec{--b1#FFFCF3;--b2#FFE6C7;--glowrgba(242,133,0,.45)}
+.btn.green{--b1rgb(167,230,193);--b2rgb(64,170,112);--glowrgb(64,170,112)}
+.btn.red{--b1rgb(255,190,185);--b2rgb(222,70,70);--glowrgb(222,70,70)}
+@media(prefers-reduced-motionreduce){.btn{transitionnone}}
+
+ ---------- kepala merah + kanopi (sama dengan halaman pelanggan) ---------- 
+.mast{background-colorvar(--rasp);color#fff;padding14px 0 16px;
+  background-imageurl(dataimagesvg+xml,%3Csvg%20xmlns%3D%22http%3Awww.w3.org2000svg%22%20width%3D%2244%22%20height%3D%2244%22%20viewBox%3D%220%200%2044%2044%22%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22rgba%28255%2C255%2C255%2C.16%29%22%20stroke-width%3D%221.1%22%3E%3Ccircle%20cx%3D%2222%22%20cy%3D%229%22%20r%3D%2210%22%3E%3Ccircle%20cx%3D%2235%22%20cy%3D%2222%22%20r%3D%2210%22%3E%3Ccircle%20cx%3D%2222%22%20cy%3D%2235%22%20r%3D%2210%22%3E%3Ccircle%20cx%3D%229%22%20cy%3D%2222%22%20r%3D%2210%22%3E%3Ccircle%20cx%3D%2222%22%20cy%3D%2222%22%20r%3D%223.2%22%20stroke%3D%22rgba%28255%2C255%2C255%2C.2%29%22%3E%3Cg%3E%3Csvg%3E);
+  background-repeatrepeat}
+.mast .wrap{max-width420px;margin0 auto;padding0 22px;displayflex;align-itemscenter;gap12px}
+#logoL,#logoA{flexnone;displayinline-flex;align-itemscenter;justify-contentcenter}
+.logo-img{width56px;height56px;border-radius50%;object-fitcover;backgroundvar(--paper);
+  border2.5px solid var(--yel);box-shadow0 3px 0 rgba(42,15,12,.28);displayblock}
+.logo-img.sm{width44px;height44px;border-width2px;box-shadow0 2px 0 rgba(42,15,12,.25)}
+.logo-prev{displaynone;width96px;height96px;border-radius50%;object-fitcover;backgroundvar(--paper);
+  border3px solid var(--ink);box-shadow0 3px 0 rgba(42,15,12,.16);margin8px 0}
+.mast h1{margin0;line-height1;colorvar(--yel)}
+.mast h1 .a{displayblock;font-size36px;font-weight800;letter-spacing-.8px}
+.mast h1 .b{displayblock;font-size19px;font-weight800;letter-spacing.6px;margin-top3px;color#fff}
+.mast p{margin6px 0 0;color#FFEBB0;font-size13.5px}
+ Motif valance scallop kecil merah diselingi scallop besar krem, sesuai sketsa desain pemilik. 
+.awning{height34px;background-repeatrepeat-x;background-size96px 34px;
+  background-imageurl(dataimagesvg+xml,%3Csvg%20xmlns%3D%22http%3Awww.w3.org2000svg%22%20viewBox%3D%220%200%2096%2034%22%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%220%22%20r%3D%2216%22%20fill%3D%22%23C8202B%22%3E%3Ccircle%20cx%3D%2264%22%20cy%3D%220%22%20r%3D%2232%22%20fill%3D%22%23FFFCF3%22%20stroke%3D%22%23C8202B%22%20stroke-width%3D%222%22%3E%3Csvg%3E)}
+ ---------- login ---------- 
+.login{max-width420px;margin26px auto 0;padding0 22px}
+.login p.d{margin0 0 18px;colorvar(--mut)}
+.login .btn{margin-top18px}
+.err{colorvar(--rasp);min-height22px;font-size14px;font-weight600;margin10px 0 0}
+
+ ---------- bar atas ---------- 
+.top{background-colorvar(--rasp);color#fff;
+  background-imageurl(dataimagesvg+xml,%3Csvg%20xmlns%3D%22http%3Awww.w3.org2000svg%22%20width%3D%2244%22%20height%3D%2244%22%20viewBox%3D%220%200%2044%2044%22%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22rgba%28255%2C255%2C255%2C.16%29%22%20stroke-width%3D%221.1%22%3E%3Ccircle%20cx%3D%2222%22%20cy%3D%229%22%20r%3D%2210%22%3E%3Ccircle%20cx%3D%2235%22%20cy%3D%2222%22%20r%3D%2210%22%3E%3Ccircle%20cx%3D%2222%22%20cy%3D%2235%22%20r%3D%2210%22%3E%3Ccircle%20cx%3D%229%22%20cy%3D%2222%22%20r%3D%2210%22%3E%3Ccircle%20cx%3D%2222%22%20cy%3D%2222%22%20r%3D%223.2%22%20stroke%3D%22rgba%28255%2C255%2C255%2C.2%29%22%3E%3Cg%3E%3Csvg%3E);
+  background-repeatrepeat}
+.top .in{max-width1200px;margin0 auto;padding14px 20px;displayflex;align-itemscenter;gap10px;flex-wrapwrap}
+.brand{displayflex;align-itemscenter;gap12px;margin-rightauto}
+.brand h1{margin0;font-size25px;font-weight800;letter-spacing-.4px;line-height1.05;colorvar(--yel)}
+.brand p{margin1px 0 0;font-size13px;color#FFEBB0}
+.more{positionrelative}
+.more summary{list-stylenone;displayinline-block}
+.more summary-webkit-details-marker{displaynone}
+.menu{positionabsolute;right0;topcalc(100% + 8px);z-index5;min-width180px;backgroundvar(--paper);colorvar(--ink);border-radius10px;padding6px;box-shadow0 8px 24px rgba(0,0,0,.3)}
+.menu button{displayblock;width100%;text-alignleft;border0;backgroundnone;padding10px 12px;border-radius6px;font-weight600;font-size14px;colorvar(--ink)}
+.menu buttonhover{background#FFF1C9}
+.menu button.x{colorvar(--rasp)}
+
+ ---------- ringkasan harian ---------- 
+.reg{max-width1200px;margin0 auto;padding22px 20px 6px;displayflex;flex-wrapwrap;gap14px 0}
+.rg{displayflex;align-itemscenter;gap10px;padding0 30px 0 0;margin-right30px;border-right2px solid var(--line)}
+.rglast-child{border0;margin0}
+.rg b{font-size44px;font-weight800;line-height1;letter-spacing-1px}
+.rg span{font-size14px;line-height1.25;colorvar(--mut)}
+.rg span i{displayblock;font-stylenormal;colorvar(--ink);font-weight800;font-size16px}
+.rg.hot b{colorvar(--rasp)}
+@media(max-width700px){.rg{border0;margin0;padding-right24px}.rg b{font-size36px}}
+
+ ---------- tata letak utama ---------- 
+.main{max-width1200px;margin0 auto;padding18px 20px 48px;displaygrid;grid-template-columnsminmax(0,1.55fr) minmax(300px,1fr);gap34px;align-itemsstart}
+@media(max-width900px){.main{grid-template-columns1fr;gap30px;padding16px 14px 44px}}
+.hd{displayflex;align-itemscenter;gap12px;flex-wrapwrap;margin-bottom12px}
+.hd h2{margin0;font-size26px;font-weight800;letter-spacing-.4px;line-height1.1}
+.hd p{margin3px 0 0;font-size13.5px;colorvar(--mut)}
+.hd .sp{margin-leftauto;displayflex;align-itemscenter;gap8px;flex-wrapwrap;justify-contentflex-end;font-size13px;colorvar(--mut)}
+
+ ---------- filter pill status pesanan ---------- 
+.pes-tabs{displayflex;align-itemscenter;gap8px;flex-wrapwrap;margin0 0 18px;padding2px 0 4px}
+@media(max-width640px){
+  .pes-tabs{flex-wrapnowrap;overflow-xauto;scrollbar-widthnone;-webkit-overflow-scrollingtouch;margin0 -2px 16px;padding2px 2px 6px}
+  .pes-tabs-webkit-scrollbar{displaynone}
+}
+.ptab{displayinline-flex;align-itemscenter;gap7px;flexnone;
+  border2px solid var(--ink);border-radius999px;backgroundvar(--paper);colorvar(--ink);
+  padding7px 13px;font-weight800;font-size13.5px;line-height1.15;
+  box-shadow0 2px 0 rgba(42,15,12,.16);transitionbackground .15s,color .15s,transform .15s}
+.ptabhovernot(.on){background#FFF4D6}
+.ptabactive{transformtranslateY(1px)}
+.ptab em{font-stylenormal;displayinline-flex;align-itemscenter;justify-contentcenter;
+  min-width20px;height20px;padding0 6px;border-radius999px;
+  backgroundrgba(42,15,12,.12);colorvar(--ink);font-size12px;font-weight800;line-height1}
+.ptab.hotnot(.on) em{backgroundvar(--rasp);color#fff}
+.ptab.on{backgroundvar(--rasp);color#fff;border-colorvar(--ink);box-shadow0 2px 0 var(--ink)}
+.ptab.on em{backgroundvar(--yel);colorvar(--ink)}
+@media(prefers-reduced-motionreduce){.ptab{transitionnone}}
+
+ ---------- tiket pesanan (desain kartu baru tanpa garis merah) ---------- 
+.grp{margin-bottom28px}
+.grplast-child{margin-bottom0}
+.grp h3{margin0 0 12px;font-size16.5px;font-weight800;displayflex;align-itemscenter;gap8px}
+.grp h3 em{font-stylenormal;font-size12.5px;min-width24px;text-aligncenter;padding1px 8px;border-radius99px;backgroundvar(--ink);color#fff}
+.grp.w h3 em{backgroundvar(--rasp)}
+
+.tks{displaygrid;grid-template-columnsrepeat(auto-fill,minmax(275px,1fr));gap16px}
+@media(max-width600px){.tks{grid-template-columns1fr;gap14px}}
+
+.tk{positionrelative;displayflex;flex-directioncolumn;backgroundvar(--paper);
+  border2px solid var(--ink);border-radius16px;padding15px 15px 14px;
+  box-shadow0 3px 0 rgba(42,15,12,.14)}
+.tk-h{displayflex;justify-contentspace-between;align-itemsflex-start;gap10px}
+.tk-meta{min-width0}
+.tk-id{font-familyvar(--r);font-weight700;font-size14px;letter-spacing.2px;line-height1.15}
+.tk-jam{displayflex;align-itemscenter;flex-wrapwrap;gap6px;font-size12.5px;colorvar(--mut);margin-top4px}
+.tk-met{font-familyvar(--r);font-size11.5px;font-weight700;border1.5px solid var(--ink);border-radius99px;
+  padding1px 7px;backgroundrgba(255,200,58,.32);colorvar(--ink);line-height1.25}
+.tk-met.qris{background#E8F1FD;border-colorvar(--proc);colorvar(--proc)}
+.stamp{flexnone;border2px solid currentColor;border-radius7px;padding2px 9px;font-weight800;font-size12.5px;transformrotate(-4deg);opacity.94}
+.s-w{colorvar(--rasp)}.s-p{colorvar(--proc)}.s-d{colorvar(--mint)}.s-x{colorvar(--mut)}
+
+.tk-cust{margin11px 0 10px}
+.tk-nama{margin0;font-size19px;font-weight800;line-height1.15;word-breakbreak-word}
+.tk-wa{font-familyvar(--r);font-size12.5px;colorvar(--mut);margin-top3px}
+
+.tk-box{backgroundrgba(255,241,201,.48);border1.5px dashed var(--line);border-radius11px;padding9px 11px;margin-bottom10px}
+.tk ul{list-stylenone;margin0;padding0;font-familyvar(--r);font-size13.5px}
+.tk li{displayflex;gap8px;padding2px 0}
+.tk li spanfirst-child{min-width28px;font-weight700;colorvar(--ink)}
+.tk-tot{displayflex;justify-contentspace-between;align-itemsbaseline;margin-top7px;padding-top7px;
+  border-top1.5px dashed var(--line);font-familyvar(--r);font-weight700;font-size13.5px}
+.tk-tot b{font-size18px}
+
+.tk-kon{displayflex;flex-wrapwrap;gap6px;margin-bottom10px;font-size12.5px}
+.tk-chip{displayinline-flex;align-itemscenter;gap5px;padding4px 10px;border-radius99px;
+  border1.5px solid var(--line);background#fff;font-weight700;text-decorationnone;line-height1.2}
+.tk-chip svg{width13px;height13px;flexnone}
+.tk-chip.wa{color#0E7C6B;border-colorrgba(14,124,107,.35);background#EBF8F4}
+.tk-chip.wahover{background#DCF2EC}
+.tk-chip.bk{colorvar(--proc);border-colorrgba(31,95,168,.35);background#EDF4FC}
+.tk-chip.bkhover{background#DFECFA}
+.tk-chip.no{colorvar(--amber);border-colorrgba(138,75,0,.35);background#FFF3D4}
+
+.cd{margin2px 0 10px;padding8px 10px;border-radius10px;backgroundrgba(42,15,12,.05);font-size12.5px;colorvar(--mut)}
+.cd-top{displayflex;justify-contentspace-between;align-itemsbaseline;gap8px}
+.cd b{font-familyvar(--r);colorvar(--ink);font-size14.5px}
+.cd .bar{height6px;border-radius99px;backgroundrgba(42,15,12,.12);margin-top6px;overflowhidden}
+.cd .bar i{displayblock;height100%;backgroundvar(--ink);border-radius99px}
+.cd.low{backgroundrgba(200,32,43,.08)}
+.cd.low b{colorvar(--rasp)}.cd.low .bar i{backgroundvar(--rasp)}
+
+.tk-acts{margin-topauto;padding-top4px;displayflex;flex-directioncolumn;gap8px}
+.tk-acts .btn{width100%;margin0;padding10px 12px}
+.tk-acts .tk-row{displaygrid;grid-template-columns1fr 1fr;gap8px}
+.tk-info{margin0 0 2px;font-size13px;colorvar(--mut);line-height1.35}
+.tk-ts{margin0;padding6px 10px;border-radius8px;backgroundrgba(27,127,75,.1);font-size13px;font-weight700;colorvar(--mint)}
+
+.tk.d{background#F6F0E0;border-colorrgba(42,15,12,.4);box-shadow0 2px 0 rgba(42,15,12,.1)}
+.tk.d .tk-nama{font-size17px}
+.tk.d .tk-box{backgroundrgba(255,252,243,.65)}
+.tk.baru{animationbaru 1.6s ease-out 1}
+@keyframes baru{0%,40%{box-shadow0 0 0 4px var(--yel),0 3px 0 rgba(42,15,12,.14)}100%{box-shadow0 0 0 4px transparent,0 3px 0 rgba(42,15,12,.14)}}
+@media(prefers-reduced-motionreduce){.tk.baru{animationnone}}
+.kosong{backgroundvar(--paper);border2px solid var(--ink);border-radius16px;padding26px 20px;colorvar(--mut)}
+.kosong b{displayblock;colorvar(--ink);font-size18px;margin-bottom4px}
+
+ ---------- stok ---------- 
+.fr{backgroundvar(--paper);border2px solid var(--ink);border-radius18px;padding18px 18px 8px}
+.fr .hd{margin-bottom8px;align-itemsflex-end}
+.fr .hd h2{font-size22px}
+.sk{displaygrid;grid-template-columns18px 1fr 40px;gap0 10px;align-itemscenter;padding10px 0;border-top1.5px dotted var(--line)}
+.skfirst-of-type{border-top0}
+.dot{width18px;height18px;border-radius50%;backgroundvar(--c);box-shadowinset 0 0 0 1.5px rgba(42,15,12,.3)}
+.sk-n{displayflex;align-itemsbaseline;gap8px;font-weight600;font-size14.5px;margin-bottom6px}
+.sk-n small{colorvar(--mut);font-weight400;font-size12.5px}
+.sk-n em{font-stylenormal;font-size11.5px;font-weight800;color#fff;backgroundvar(--rasp);border-radius4px;padding0 6px;margin-leftauto}
+.sk-n em.h{background#7A1F23}
+.lv{positionrelative;height9px;border-radius5px;backgroundrgba(42,15,12,.12)}
+.lv i{positionabsolute;left0;top0;bottom0;border-radius5px}
+.lv u{positionabsolute;top-3px;bottom-3px;width2px;backgroundvar(--ink);text-decorationnone}
+.sk.habis .lv{backgroundrepeating-linear-gradient(45deg,rgba(200,32,43,.4) 0 4px,transparent 4px 8px)}
+.sk-q{font-size22px;font-weight800;text-alignright;line-height1}
+.sk.kritis .sk-q,.sk.habis .sk-q{colorvar(--rasp)}
+.note{font-size12.5px;colorvar(--mut);padding8px 0 10px;border-top1.5px dotted var(--line)}
+.note u{displayinline-block;width2px;height11px;backgroundvar(--ink);vertical-align-1px;margin0 2px}
+
+.jual{margin-top30px}
+.jb{displaygrid;grid-template-columnsminmax(120px,170px) 1fr 30px;gap10px;align-itemscenter;padding5px 0;font-size14px}
+.jb .tr{height14px;border-radius3px;backgroundrgba(255,255,255,.5)}
+.jb .tr i{displayblock;height100%;border-radius3px;box-shadowinset 0 0 0 1.5px rgba(42,15,12,.25)}
+.jb b{text-alignright;font-weight800}
+.jb span{white-spacenowrap;overflowhidden;text-overflowellipsis}
+
+ ---------- fitur pengiriman & bahan ---------- 
+.notif{displaynone;margin0 0 16px;padding10px 14px;border-radius10px;font-weight700;font-size14px;backgroundvar(--paper);border2px solid var(--mint)}
+.notif.on{displayblock}.notif.warn{border-colorvar(--amber)}
+.dot.sq{border-radius4px}
+.sk.bhn{grid-template-columns18px 1fr auto}
+.sk-q small{displayblock;font-size11px;font-weight600;colorvar(--mut);margin-top2px}
+.bt{font-size12.5px;margin-top5px;colorvar(--mut)}.bt.low{colorvar(--rasp);font-weight700}
+.pil label{displayflex;gap10px;align-itemsflex-start;padding10px 0;border-top1.5px dotted var(--line);font-size14.5px;cursorpointer}
+.pil input{margin-top4px;accent-colorvar(--rasp);width18px;height18px}
+.pil small{displayblock;colorvar(--mut);font-weight400;font-size13px}
+.kurang{background#FFF0CC;border-radius8px;padding8px 10px;font-size13.5px;margin-top6px;line-height1.5}
+ ---------- lembar (modal) ---------- 
+.ov{positionfixed;inset0;backgroundrgba(42,15,12,.55);displaynone;align-itemscenter;justify-contentcenter;z-index9;padding14px}
+.sheet{backgroundvar(--paper);border2px solid var(--ink);border-radius16px;padding22px;width100%;max-width580px;max-height90vh;overflowauto}
+.sheet h2{margin0 0 4px;font-size24px;font-weight800;letter-spacing-.3px}
+.sheet .in{displayblock;width100%;padding11px 12px;border2px solid var(--ink);border-radius8px;background#fff;fontinherit;font-size15px;margin10px 0}
+.s{colorvar(--mut);font-size13.5px;margin0 0 10px}
+.sheet table{width100%;border-collapsecollapse;font-size14px;margin8px 0}
+.sheet th{text-alignleft;colorvar(--mut);font-weight600;padding6px 4px;border-bottom2px solid var(--ink)}
+.sheet td{padding7px 4px;border-bottom1.5px dotted var(--line)}
+.sheet h3{margin16px 0 2px;font-size16px}
+.sr{displaygrid;grid-template-columns1.3fr 1fr 1fr auto;gap8px;align-itemsend;padding11px 0;border-top1.5px dotted var(--line)}
+.sr label{font-size12px;colorvar(--mut)}
+.sr input{width100%;padding8px;border2px solid var(--ink);border-radius8px;fontinherit;font-size14px;margin-top3px;background#fff}
+.sn{displayflex;align-itemscenter;gap10px}
+.sn small{displayblock;colorvar(--mut)}
+@media(max-width520px){.sr{grid-template-columns1fr 1fr}.sr .sn,.sr button{grid-column1-1}}
+.seg{displayflex;gap8px;margin12px 0}
+.seg button{flex1;padding9px;border-radius8px;border2px solid var(--ink);backgroundtransparent;font-weight700;colorvar(--ink)}
+.seg button.on{backgroundvar(--ink);color#fff}
+.lk a{displayinline-block;margin8px 14px 8px 0;colorvar(--proc);font-weight700}
+.sheet .row2{margin-top14px;displayflex;gap8px}
+
+@media print{body {visibilityhidden}#ovQr,#ovQr {visibilityvisible}#ovQr{positionabsolute;left0;top0;width100%;background#fff;displayflex}.noprint{displaynone!important}}
+
+ From Uiverse.io by ozgeozkaraa01 - httpsuiverse.ioozgeozkaraa01sharp-rattlesnake-74
+   MIT License, Copyright (c) ozgeozkaraa01 (Özgenur Özkara) 
+.pw-group{displayflex;align-itemscenter;positionrelative;width100%}
+.sheet .pw-group{margin10px 0}
+.pw-group input.pw-input{width100%;height45px;padding0 1rem 0 3rem;border2px solid transparent;border-radius10px;outlinenone;
+  background-color#f8fafc;color#0d0c22;fontinherit;font-size15px;line-height30px;transition.5s ease}
+.pw-group .pw-inputplaceholder{color#94a3b8}
+.pw-group .pw-inputfocus,.pw-group .pw-inputhover{outlinenone;border-colorrgb(129,140,248);background-color#fff;box-shadow0 0 0 5px rgba(129,140,248,.3)}
+.pw-group .pw-icon{positionabsolute;left1rem;fillnone;width1rem;height1rem;color#0d0c22;pointer-eventsnone}
+
+ From Uiverse.io by andrew-demchenk0 - httpsuiverse.ioandrew-demchenk0empty-penguin-100
+   MIT License, Copyright (c) andrew-demchenk0 (A) 
+.sw2{--input-focus#2d8cf0;--bg-color#fff;--main-color#323232;--input-out-of-focus#ccc;
+  displayinline-flex;align-itemscenter;margin-left14px;border0;backgroundnone;padding0;cursorpointer}
+.sw2 .sw2-box{positionrelative;displayblock;flexnone;width70px;height36px}
+.sw2 .sw2-slider{box-sizingborder-box;border-radius100px;border2px solid var(--main-color);box-shadow4px 4px var(--main-color);positionabsolute;top0;left0;right0;bottom0;background-colorvar(--input-out-of-focus);transition.3s}
+.sw2 .sw2-sliderbefore{contentoff;box-sizingborder-box;height30px;width30px;positionabsolute;left2px;bottom1px;border2px solid var(--main-color);border-radius100px;background-colorvar(--bg-color);colorvar(--main-color);font-size14px;font-weight600;text-aligncenter;line-height25px;transition.3s}
+.sw2.is-on .sw2-slider{background-colorvar(--input-focus);transformtranslateX(-32px)}
+.sw2.is-on .sw2-sliderbefore{contenton;transformtranslateX(32px)}
+@media(prefers-reduced-motionreduce){.sw2 .sw2-slider,.sw2 .sw2-sliderbefore{transitionnone}}
+
+ animasi pembungkus kata judul 
+.kt{displayinline-block}
+styleheadbody
+
+!-- ================= LOGIN ================= --
+div id=loginBox
+  header class=mastdiv class=wrap
+    div id=logoL aria-hidden=truediv
+    divh1span class=aCai Serehspanspan class=bBang Ninospanh1pMasuk kasirpdiv
+  divheader
+  div class=awning aria-hidden=truediv
+  div class=login
+    p class=dMasuk untuk mengelola pesanan dan stok.p
+    !-- From Uiverse.io by ozgeozkaraa01 - httpsuiverse.ioozgeozkaraa01sharp-rattlesnake-74
+         MIT License, Copyright (c) ozgeozkaraa01 (Özgenur Özkara) --
+    div class=pw-group
+      svg class=pw-icon aria-hidden=true stroke=currentColor stroke-width=1.5 viewBox=0 0 24 24 xmlns=httpwww.w3.org2000svgpath d=M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z stroke-linejoin=round stroke-linecap=roundpathsvg
+      input class=pw-input id=pass type=password placeholder=Password aria-label=Password autocomplete=current-password onkeydown=if(event.key==='Enter')login()
+    div
+    button class=btn full id=loginBtn onclick=login()Masukbutton
+    p class=err id=loginMsg role=alertp
+  div
+div
+
+!-- ================= ADMIN ================= --
+div id=adminBox class=hid
+  header class=topdiv class=in
+    div class=brand
+      span id=logoA aria-hidden=truespan
+      divh1Cai Sereh Bang Ninoh1pMeja kasir dan stokpdiv
+    div
+    !-- From Uiverse.io by andrew-demchenk0 - httpsuiverse.ioandrew-demchenk0empty-penguin-100
+         MIT License, Copyright (c) andrew-demchenk0 (A) --
+    button class=sw2 is-on id=btnToko onclick=toggleToko() role=switch aria-checked=true aria-label=Toko buka
+      span class=sw2-box aria-hidden=truespan class=sw2-sliderspanspan
+    button
+    button class=btn sec onclick=bukaStok()Kelola stokbutton
+    button class=btn sec onclick=bukaLap()Laporanbutton
+    details class=more id=moresummary class=btn secLainnyasummary
+      div class=menu
+        button onclick=menuTutup();bukaQr()Cetak QRbutton
+        button onclick=menuTutup();bukaBahan()Kelola bahanbutton
+        button onclick=menuTutup();bukaQris()Atur QRIS bayarbutton
+        button onclick=menuTutup();bukaLogo()Atur logo tokobutton
+        button onclick=menuTutup();bukaWaAdmin()Nomor WA adminbutton
+        button onclick=menuTutup();bukaPass()Ganti passwordbutton
+        button class=x onclick=menuTutup();logout()Keluarbutton
+      div
+    details
+  divheader
+  div class=awning aria-hidden=truediv
+
+  section class=reg aria-label=Ringkasan hari ini
+    div class=rgb id=sTerjual-bspanpcs terjual hari inii id=sOmzetispandiv
+    div class=rg id=rgPendb id=sPending-bspanpesanan menungguikonfirmasiispandiv
+    div class=rg id=rgKritisb id=sKritis-bspanmenu stok kritisisisa &le; minimumispandiv
+    div class=rg hid id=rgBahanb id=sBahan-bspanbahan hampir habisicek stok bahanispandiv
+  section
+
+  main class=main
+    section aria-labelledby=hPes
+      div class=hd
+        divh2 id=hPesPesananh2div
+        div class=spspan id=updspanbutton class=btn sec sm onclick=busy=false;muat()Muat ulangbuttondiv
+      div
+      div class=pes-tabs id=pesTabs role=tablist aria-label=Filter status pesanandiv
+      div class=notif id=notif role=status aria-live=politediv
+      div id=tPesMemuat...div
+    section
+
+    aside
+      div class=fr
+        div class=hddivh2Stok menuh2p id=jmlMenuDiperbarui otomatispdivdiv
+        div id=tStokdiv
+        p class=noteGaris tegak uu menandai stok minimum.p
+      div
+      div class=fr style=margin-top22px
+        div class=hddivh2Stok bahanh2p id=jmlBahanBahan baku dan kemasanpdivdiv class=spbutton class=btn sec sm onclick=bukaBahan()Kelola bahanbuttondivdiv
+        div id=tBahandiv
+        p class=noteTerpotong otomatis saat pesanan ditandai selesai dibuat, sesuai sheet resep.p
+      div
+      div class=jual
+        div class=hd style=margin-bottom8pxdivh2 style=font-size20pxTerjual per menuh2pHari ini, dari pesanan selesaipdivdiv
+        div id=tJualdiv
+      div
+    aside
+  main
+div
+
+!-- ================= LEMBAR ================= --
+div class=ov id=ovLapdiv class=sheet role=dialog aria-modal=true aria-label=Laporan penjualanh2Laporan penjualanh2
+  div class=segbutton id=lh onclick=lap('hari')Hari inibuttonbutton id=lm onclick=lap('minggu')7 haributtonbutton id=lb onclick=lap('bulan')Bulan inibuttondiv
+  div id=lapIsi class=sdivdiv id=lapAksi class=lkdiv
+  button class=btn sec onclick=tutupOv()Tutupbuttondivdiv
+div class=ov id=ovQrdiv class=sheet style=text-aligncenter role=dialog aria-modal=true aria-label=Kode QRh2 style=font-size30pxCai Sereh Bang Ninoh2pScan QR untuk pesanp
+  div id=qrBox style=displayinline-block;padding12px;background#fffdivp id=qrUrl class=s style=word-breakbreak-allp
+  div class=noprint row2 style=justify-contentcenterbutton class=btn onclick=window.print()Cetakbutton button class=btn sec onclick=tutupOv()Tutupbuttondivdivdiv
+div class=ov id=ovStokdiv class=sheet role=dialog aria-modal=true aria-label=Kelola stokh2Kelola stokh2
+  p class=sIsi angka positif untuk restock, negatif untuk mengurangi. Stok minimum menentukan status kritis.p
+  div id=fStokdivbutton class=btn sec style=margin-top14px onclick=tutupOv()Tutupbuttondivdiv
+div class=ov id=ovBahandiv class=sheet role=dialog aria-modal=true aria-label=Kelola bahanh2Kelola bahanh2
+  p class=sIsi angka positif saat belanja, negatif untuk koreksi. Bahan baru dan takaran per menu ditambahkan di sheet bahan dan resep.p
+  div id=fBahandivbutton class=btn sec style=margin-top14px onclick=tutupOv()Tutupbuttondivdiv
+div class=ov id=ovSiapdiv class=sheet role=dialog aria-modal=true aria-label=Pesanan selesai dibuath2Pesanan selesai dibuath2
+  p class=s id=siapInfop
+  div class=pil
+    labelinput type=radio name=siapMode value=baru checked onchange=siapReset()spanbDibuat barubsmallStok bahan terpotong sesuai resep.smallspanlabel
+    labelinput type=radio name=siapMode value=stok onchange=siapReset()spanbDiambil dari stok jadi di kulkasbsmallStok bahan tidak dipotong.smallspanlabel
+  div
+  div class=kurang hid id=siapKurangdiv
+  p class=err id=siapMsg role=alertp
+  div class=row2button class=btn green id=siapOk onclick=siapKirim()Tandai siapbuttonbutton class=btn sec onclick=tutupOv()Batalbuttondivdivdiv
+div class=ov id=ovQrisdiv class=sheet role=dialog aria-modal=true aria-label=Atur QRIS bayarh2QRIS untuk pembelih2
+  p class=sGambar ini tampil di halaman pembeli saat memilih bayar QRIS. Unggah foto atau tangkapan layar kode QRIS toko.p
+  p id=qrisStatus style=font-weight700;margin8px 0p
+  input class=in id=qrisFile type=file accept=image onchange=pilihQris(this)
+  img id=qrisPrev alt=Pratinjau QRIS style=displaynone;max-width220px;max-height220px;margin8px 0;background#fff;border-radius6px
+  p class=err id=qrisMsg role=alertp
+  div class=row2button class=btn id=qrisSimpan onclick=simpanQris() disabledSimpan QRISbuttonbutton class=btn sec id=qrisHapus onclick=hapusQris()Hapus QRISbuttonbutton class=btn sec onclick=tutupOv()Tutupbuttondivdivdiv
+div class=ov id=ovLogodiv class=sheet role=dialog aria-modal=true aria-label=Atur logo tokoh2Logo tokoh2
+  p class=sLogo ini tampil otomatis di header halaman admin dan pembeli. Unggah gambar logo produk (bentuk persegi atau bulat disarankan).p
+  p id=logoStatus style=font-weight700;margin8px 0p
+  img id=logoPrev class=logo-prev alt=Pratinjau logo onerror=this.style.display='none'
+  input class=in id=logoFile type=file accept=image onchange=pilihLogo(this)
+  p class=err id=logoMsg role=alertp
+  div class=row2button class=btn id=logoSimpan onclick=simpanLogo() disabledSimpan logobuttonbutton class=btn sec id=logoHapus onclick=hapusLogo()Hapus logobuttonbutton class=btn sec onclick=tutupOv()Tutupbuttondivdivdiv
+div class=ov id=ovWaAdmindiv class=sheet role=dialog aria-modal=true aria-label=Nomor WA adminh2Nomor WA adminh2
+  p class=sNomor ini tampil di halaman pembeli, khusus untuk pesanan QRIS, supaya pembeli bisa menghubungi admin lewat WhatsApp kalau pesanannya belum sampai. Kosongkan lalu simpan untuk menyembunyikannya kembali dari halaman pembeli.p
+  input class=in id=waAdminNomor type=tel inputmode=numeric placeholder=Contoh 081234567890 autocomplete=off
+  p class=err id=waAdminMsg role=alertp
+  div class=row2button class=btn id=waAdminSimpan onclick=simpanWaAdmin()Simpanbuttonbutton class=btn sec onclick=tutupOv()Tutupbuttondivdivdiv
+div class=ov id=ovPassdiv class=sheet role=dialog aria-modal=true aria-label=Ganti passwordh2Ganti passwordh2
+  div class=pw-group
+    svg class=pw-icon aria-hidden=true stroke=currentColor stroke-width=1.5 viewBox=0 0 24 24 xmlns=httpwww.w3.org2000svgpath d=M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z stroke-linejoin=round stroke-linecap=roundpathsvg
+    input class=pw-input id=pLama type=password placeholder=Password lama aria-label=Password lama autocomplete=current-password
+  div
+  div class=pw-group
+    svg class=pw-icon aria-hidden=true stroke=currentColor stroke-width=1.5 viewBox=0 0 24 24 xmlns=httpwww.w3.org2000svgpath d=M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z stroke-linejoin=round stroke-linecap=roundpathsvg
+    input class=pw-input id=pBaru type=password placeholder=Password baru (min. 8 karakter) aria-label=Password baru autocomplete=new-password
+  div
+  div class=pw-group
+    svg class=pw-icon aria-hidden=true stroke=currentColor stroke-width=1.5 viewBox=0 0 24 24 xmlns=httpwww.w3.org2000svgpath d=M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z stroke-linejoin=round stroke-linecap=roundpathsvg
+    input class=pw-input id=pUlang type=password placeholder=Ulangi password baru aria-label=Ulangi password baru autocomplete=new-password
+  div
+  p class=err id=pMsg role=alertp
+  div class=row2button class=btn onclick=simpanPass()Simpanbutton button class=btn sec onclick=tutupOv()Tutupbuttondivdivdiv
+div class=ov id=ovBuktidiv class=sheet style=text-aligncenter role=dialog aria-modal=true aria-label=Bukti pembayaranh2Bukti pembayaranh2
+  p class=s id=buktiInfop
+  img id=buktiImg alt=Bukti pembayaran style=displaynone;max-width100%;max-height70vh;border-radius8px;background#fff
+  p class=err id=buktiMsg role=alertp
+  div class=row2 style=justify-contentcenterbutton class=btn sec onclick=tutupOv()Tutupbuttondivdivdiv
+
+script
+let dataBahan=[],dataPesanan=[],seenTerima=null,infoT=null,siapId='',siapPaksa=false,token=null,tmr=null,tik1=null,busy=false,seen=null,actx=null,tutup=false,dataStok=[],skip=0,lapP=,sig=,adaQris=false,qrisData=,logoId=,logoSig=null,logoData=,waAdminNomor=,tabPes=semua,pesTs=0;
+const $=id=document.getElementById(id);
+const rp=n='Rp '+Number(n).toLocaleString('id-ID');
+const esc=s=String(s).replace([&']g,c=({'&''&amp;','''&lt;','''&gt;','''&quot;',''&#39;'}[c]));
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
+
+ warna tiap menu sama persis dengan halaman pelanggan 
+const WARNA=[['pudding','#FFD27A'],['buko','#7DB46C'],['cai sereh','#C9D45A'],['air mata kucing','#B5712F'],['strawberry','#F28BA8'],['manggo','#F6B51E'],['mango','#F6B51E'],['ube','#9B7BC8']];
+const warna=r={r=String(r).toLowerCase();for(const [k,c] of WARNA)if(r.includes(k))return c;return '#E8A33D'};
+
+function ikon(nama,kat){const c=warna(nama),ring='stroke=#2A0F0C stroke-opacity=.4 stroke-width=2';
+ if(desserti.test(kat'')puddingpudingbukoi.test(nama))
+  return `svg viewBox=0 0 60 70 aria-hidden=truepath d=M13 62H47L52 30H8Z fill=${c} ${ring} stroke-linejoin=roundpath d=M8 30Q8 20 30 20Q52 20 52 30Z fill=#8A4B1A ${ring}ellipse cx=22 cy=42 rx=4 ry=9 fill=#fff opacity=.35circle cx=30 cy=14 r=4.5 fill=#C8202Bsvg`;
+ return `svg viewBox=0 0 60 70 aria-hidden=truepath d=M37 16L44 2 stroke=#C8202B stroke-width=4.5 stroke-linecap=roundpath d=M11 24H49L44 62Q43.5 67 39 67H21Q16.5 67 16 62Z fill=${c} ${ring} stroke-linejoin=roundrect x=7 y=17 width=46 height=8 rx=3.5 fill=#FFFCF3 ${ring}path d=M18 33L21 58 stroke=#fff stroke-opacity=.45 stroke-width=4 stroke-linecap=roundsvg`}
+function logoSrc(v){v=String(v'').trim();if(!v)return'';
+ if(^httpsi.test(v))return v;
+ return 'httpsdrive.google.comthumbnailid='+encodeURIComponent(v)+'&sz=w400'}
+function renderLogo(id){
+ id=String(id'').trim();
+ if(id===logoSig)return;
+ logoSig=id;
+ const src=logoSrc(id),
+       fbL=ikon('cai sereh','Minuman').replace('svg ','svg width=40 height=48 '),
+       fbA=ikon('cai sereh','Minuman').replace('svg ','svg width=30 height=36 ');
+ [['logoL','',fbL],['logoA',' sm',fbA]].forEach(([elId,cls,fb])={
+  const el=$(elId);if(!el)return;
+  if(!src){el.innerHTML=fb;return}
+  el.innerHTML=`img class=logo-img${cls} src=${esc(src)} alt=`;
+  const im=el.querySelector('img');
+  if(im)im.onerror=()={el.innerHTML=fb};
+ });
+}
+function syncLogo(id){
+ id=String(id'').trim();
+ logoId=id;
+ if(id)store.set('logoId',id);else store.del('logoId');
+ renderLogo(id);
+}
+function ding(){try{if(!actx)return;const t=actx.currentTime;
+ [[880,0],[1318,.18]].forEach(([f,d])={const o=actx.createOscillator(),g=actx.createGain();o.type='sine';o.frequency.value=f;
+  g.gain.setValueAtTime(.0001,t+d);g.gain.exponentialRampToValueAtTime(.4,t+d+.02);g.gain.exponentialRampToValueAtTime(.0001,t+d+.5);
+  o.connect(g);g.connect(actx.destination);o.start(t+d);o.stop(t+d+.55)})}catch(e){}}
+
+function login(){if(typeof google==='undefined'){$('loginMsg').textContent='Halaman ini harus dibuka lewat link Web App Apps Script (hasil Deploy), bukan lewat pratinjau.';return}
+ try{actx=actxnew (window.AudioContextwindow.webkitAudioContext)();if(actx.state==='suspended')actx.resume()}catch(e){}  izin audio dari klik
+ const p=$('pass').value;if(!p){$('loginMsg').textContent='Isi password dulu.';return}
+ $('loginBtn').disabled=true;$('loginMsg').textContent='';
+ google.script.run.withSuccessHandler(r={$('loginBtn').disabled=false;
+  if(!r.ok){$('loginMsg').textContent=r.msg;$('pass').value='';return}
+  token=r.token;$('pass').value='';$('loginBox').style.display='none';$('adminBox').style.display='block';seen=null;seenTerima=null;sig='';tabPes='semua';muat();
+  if(window.FX&&FX.masuk)FX.masuk();
+  tmr=setInterval(()={if(document.hidden&&(++skip%3))return;muat()},5000);tik1=setInterval(tik,1000)})
+ .withFailureHandler(()={$('loginBtn').disabled=false;$('loginMsg').textContent='Gagal terhubung ke server. Coba lagi.'}).login(p)}
+
+function keluarUI(msg){tutupOv();clearInterval(tmr);clearInterval(tik1);token=null;seen=null;seenTerima=null;sig='';$('adminBox').style.display='none';$('loginBox').style.display='block';$('loginMsg').textContent=msg''}
+function logout(){if(token)google.script.run.logout(token);keluarUI('')}
+function gagal(e){if(String(e&&e.messagee).includes('SESSION'))keluarUI('Sesi berakhir. Silakan login lagi.')}
+
+function muat(){if(!tokenbusy)return;busy=true;
+ google.script.run.withSuccessHandler(d={busy=false;gambar(d)}).withFailureHandler(e={busy=false;gagal(e)}).getAdminData(token)}
+
+ hitung mundur batas konfirmasi, jalan lokal tiap detik 
+function tik(){document.querySelectorAll('.cd').forEach(e={
+ const s=Math.max(0,Math.round((+e.dataset.end-Date.now())1000)),t=+e.dataset.tot;
+ e.querySelector('b').textContent=Math.floor(s60)+''+String(s%60).padStart(2,'0');
+ e.querySelector('.bar i').style.width=Math.min(100,st100)+'%';e.classList.toggle('low',s=60)})}
+
+const T={MENUNGGU_KONFIRMASI['s-w','Menunggu'],SEDANG_DIPROSES['s-p','Diproses'],SIAP['s-p','Siap'],SEDANG_DIKIRIM['s-p','Dikirim'],DITERIMA['s-d','Diterima'],SELESAI['s-d','Selesai'],DIBATALKAN['s-x','Dibatalkan'],DIBATALKAN_OTOMATIS['s-x','Batal otomatis']};
+const IC_WA='svg viewBox=0 0 24 24 fill=none stroke=currentColor stroke-width=2.2 stroke-linecap=round stroke-linejoin=round aria-hidden=truepath d=M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5zsvg';
+const IC_BK='svg viewBox=0 0 24 24 fill=none stroke=currentColor stroke-width=2.2 stroke-linecap=round stroke-linejoin=round aria-hidden=truerect x=3 y=3 width=18 height=18 rx=2circle cx=8.5 cy=8.5 r=1.5path d=M21 15l-5-5L5 21svg';
+
+function tiket(p,baruIds){
+ const t=T[p.status]['s-x',p.status],selesai=['MENUNGGU_KONFIRMASI','SEDANG_DIPROSES','SIAP','SEDANG_DIKIRIM'].indexOf(p.status)0,id=esc(p.id);
+ const items=p.items.map(i=`lispan${i.qty}&times;spanspan${esc(i.rasa)}spanli`).join('');
+ let kon=`a class=tk-chip wa href=${waLink(p)} target=_blank rel=noopener${IC_WA}Chat WAa`;
+ if(p.bukti)kon+=`a class=tk-chip bk href=# onclick=lihatBukti('${id}');return false${IC_BK}Bukti bayara`;
+ else if(p.metode==='QRIS'&&!selesai)kon+=`span class=tk-chip noBelum ada buktispan`;
+
+ let cd='',aksi='';
+ if(p.status==='MENUNGGU_KONFIRMASI'){
+  const tot=p.metode==='QRIS'300900;
+  const endMs=p._end(Date.now()+p.sisaDetik1000);
+  cd=`div class=cd data-end=${endMs} data-tot=${tot}div class=cd-topspanBatas konfirmasispanbbdivdiv class=bariidivdiv`;
+  aksi=`button class=btn onclick=ubah('prosesPesanan','${id}')Proses pesananbuttonbutton class=btn sec onclick=batalAdmin('${id}')Tolak pesananbutton`;
+ }else if(p.status==='SEDANG_DIPROSES'){
+  aksi=`button class=btn green onclick=bukaSiap('${id}')Selesai dibuatbuttondiv class=tk-rowbutton class=btn sec onclick=undoStatus('${id}')&larr; Kembalikanbuttonbutton class=btn sec onclick=batalAdmin('${id}')Batalkanbuttondiv`;
+ }else if(p.status==='SIAP'){
+  aksi=`div class=tk-rowbutton class=btn onclick=ubah('kirimPesanan','${id}')Diambil kurirbuttonbutton class=btn sec onclick=ubah('selesaikanPesanan','${id}')Diambil pembelibuttondivdiv class=tk-rowbutton class=btn sec onclick=undoStatus('${id}')&larr; Kembalikanbuttonbutton class=btn sec onclick=batalAdmin('${id}')Batalkanbuttondiv`;
+ }else if(p.status==='SEDANG_DIKIRIM'){
+  aksi=`p class=tk-infoMenunggu pelanggan menekan Pesanan sudah diterima.pbutton class=btn sec onclick=ubah('selesaikanPesanan','${id}')Tandai selesai tanpa konfirmasibuttonbutton class=btn sec onclick=undoStatus('${id}')&larr; Kembalikan ke Siapbutton`;
+ }else if(p.status==='SELESAI'){
+  aksi=`button class=btn sec onclick=undoStatus('${id}')&larr; Batalkan selesai (Undo)button`;
+ }else if(p.status==='DITERIMA'){
+  aksi=`p class=tk-tsDikonfirmasi pelanggan${p.diperbarui' jam '+esc(p.diperbarui)''}p`;
+ }else if(p.status==='DIBATALKAN_OTOMATIS'&&p.metode==='QRIS'&&p.bukti){
+  aksi=`button class=btn onclick=pulihkan('${id}')Pulihkan pesananbutton`;
+ }
+
+ return `article class=tk${selesai' d'''}${baruIds.has(p.id)' baru'''}
+  div class=tk-h
+    div class=tk-meta
+      div class=tk-id${id}div
+      div class=tk-jamspan${esc(p.jam)}spanspan class=tk-met${p.metode==='QRIS'' qris'''}${esc(p.metode==='QRIS''QRIS''Tunai')}spandiv
+    div
+    span class=stamp ${t[0]}${t[1]}span
+  div
+  div class=tk-cust
+    h3 class=tk-nama${esc(p.nama)}h3
+    div class=tk-waWA ${esc(p.wa)}div
+  div
+  div class=tk-box
+    ul${items}ul
+    div class=tk-totspanTotalspanb${rp(p.total)}bdiv
+  div
+  div class=tk-kon${kon}div
+  ${cd}
+  ${aksi`div class=tk-acts${aksi}div`''}
+ article`;
+}
+
+function renderPesanan(baruIds){
+ baruIds=baruIdsnew Set();
+ const G={w[],p[],r[],k[],s[]},peta={MENUNGGU_KONFIRMASI'w',SEDANG_DIPROSES'p',SIAP'r',SEDANG_DIKIRIM'k'};
+ dataPesanan.forEach(p=G[peta[p.status]'s'].push(p));
+ G.w.sort((a,b)=a.sisaDetik-b.sisaDetik);
+
+ const tabs=[
+  ['semua','Semua',dataPesanan.length,false],
+  ['w','Menunggu',G.w.length,G.w.length0],
+  ['p','Diproses',G.p.length,false],
+  ['r','Siap',G.r.length,false],
+  ['k','Dikirim',G.k.length,false],
+  ['s','Selesai',G.s.length,false]
+ ];
+ $('pesTabs').innerHTML=tabs.map(([k,lbl,n,hot])=
+  `button type=button class=ptab${tabPes===k' on'''}${hot' hot'''} role=tab aria-selected=${tabPes===k} onclick=pilihTab('${k}')span${lbl}spanem${n}embutton`
+ ).join('');
+
+ const judulGrup={w'Menunggu konfirmasi',p'Sedang dibuat',r'Siap diambil kurir',k'Dalam pengiriman',s'Selesai dan dibatalkan'};
+ const blok=(k,arr)=arr.length`div class=grp ${k}h3${judulGrup[k]}em${arr.length}emh3div class=tks${arr.map(p=tiket(p,baruIds)).join('')}divdiv`'';
+
+ if(!dataPesanan.length){
+  $('tPes').innerHTML='div class=kosongbBelum ada pesanan.bPesanan baru dari pembeli akan muncul di sini dan berbunyi ding.div';
+ }else if(tabPes==='semua'){
+  $('tPes').innerHTML=blok('w',G.w)+blok('p',G.p)+blok('r',G.r)+blok('k',G.k)+blok('s',G.s);
+ }else{
+  const arr=G[tabPes][];
+  $('tPes').innerHTML=arr.length
+   `div class=tks${arr.map(p=tiket(p,baruIds)).join('')}div`
+   `div class=kosongbTidak ada pesanan di tahap ini.bPilih tab status lain atau klik Semua untuk melihat seluruh pesanan.div`;
+ }
+ tik();
+ if(window.FX&&FX.tiket)FX.tiket();
+}
+
+function pilihTab(k){tabPes=k;renderPesanan(new Set())}
+
+function gambar(d){
+ tutup=d.tutup;dataStok=d.stok;dataBahan=d.bahan[];
+ const now=Date.now();
+ dataPesanan=d.pesanan.map(p=Object.assign({},p,{_endp.status==='MENUNGGU_KONFIRMASI'now+p.sisaDetik10000}));
+ adaQris=!!d.qris;waAdminNomor=d.waAdmin'';
+ if('logo' in d)syncLogo(d.logo'');
+ $('jmlMenu').textContent=d.stok.length+' menu, diperbarui otomatis';
+ const b=$('btnToko');b.classList.toggle('is-on',!tutup);b.setAttribute('aria-checked',tutup'false''true');b.setAttribute('aria-label',tutup'Toko tutup''Toko buka');
+ $('upd').textContent='Diperbarui '+new Date().toLocaleTimeString('id-ID',{hour'2-digit',minute'2-digit',second'2-digit'});
+
+  deteksi pesanan baru + bunyi 
+ const pend=d.pesanan.filter(p=p.status==='MENUNGGU_KONFIRMASI').map(p=p.id);let baruIds=new Set();
+ const trm=d.pesanan.filter(p=p.status==='DITERIMA');
+ if(seenTerima===null)seenTerima=new Set(trm.map(p=p.id));
+ else{const nb=trm.filter(p=!seenTerima.has(p.id));if(nb.length){info(nb.map(p=p.nama+' sudah menerima pesanan '+p.id).join('. ')+'.');nb.forEach(p=baruIds.add(p.id))}trm.forEach(p=seenTerima.add(p.id))}
+ if(seen===null)seen=new Set(pend);
+ else{const baru=pend.filter(id=!seen.has(id));baru.forEach(id=baruIds.add(id));if(baru.length){ding();document.title='('+baru.length+') Pesanan baru! - Admin'}else document.title='Admin - Cai Sereh Bang Nino';pend.forEach(id=seen.add(id))}
+
+  lewati render ulang jika isi tidak berubah (hitung mundur jalan sendiri) 
+ const s2=JSON.stringify([d.tutup,d.stok,d.bahan,d.stat,d.pesanan.map(p={const q=Object.assign({},p);delete q.sisaDetik;return q})]);
+ if(s2===sig&&!baruIds.size)return;sig=s2;
+
+ $('sTerjual').textContent=d.stat.cup;$('sOmzet').textContent=rp(d.stat.omzet);
+ $('sPending').textContent=d.stat.pending;$('sKritis').textContent=d.stat.kritis;
+ $('rgBahan').classList.toggle('hid',!dataBahan.length);$('sBahan').textContent=d.stat.bahanKritis0;$('rgBahan').classList.toggle('hot',(d.stat.bahanKritis0)0);
+ $('rgPend').classList.toggle('hot',d.stat.pending0);$('rgKritis').classList.toggle('hot',d.stat.kritis0);
+
+  stok 
+ const ref=Math.max(20,...d.stok.map(s=s.sisa));
+ $('tStok').innerHTML=d.stok.map(s={const c=s.status==='Aman'warna(s.rasa)'#C8202B',cls=s.status==='Aman'''s.status==='Kritis'' kritis'' habis';
+  return `div class=sk${cls}span class=dot style=--c${warna(s.rasa)}spandivdiv class=sk-nspan${esc(s.rasa)}spansmallmin ${s.min}small${s.status==='Aman'''`em class=${s.status==='Habis''h'''}${s.status}em`}div
+  div class=lv title=Sisa ${s.sisa}, minimum ${s.min}i style=width${Math.min(100,Math.max(0,s.sisa)ref100)}%;background${c}iu style=left${Math.min(100,s.minref100)}%udivdivb class=sk-q${s.sisa}bdiv`}).join('');
+
+  stok bahan baku 
+ $('jmlBahan').textContent=dataBahan.lengthdataBahan.length+' bahan, diperbarui otomatis''Bahan baku dan kemasan';
+ const refB=Math.max(1,...dataBahan.map(b=Math.max(b.stok,b.min3,b.butuh)));
+ $('tBahan').innerHTML=dataBahan.lengthdataBahan.map(b={const kur=b.butuhb.stok,c=b.status==='Aman''#8A7A5A''#C8202B',cls=b.status==='Aman'''b.status==='Kritis'' kritis'' habis';
+  return `div class=sk bhn${cls}span class=dot sq style=--c#D9B87Aspandivdiv class=sk-nspan${esc(b.nama)}spansmallmin ${fmt(b.min)}small${b.status==='Aman'''`em class=${b.status==='Habis''h'''}${b.status}em`}div
+  div class=lv title=Sisa ${fmt(b.stok)} ${esc(b.satuan)}, minimum ${fmt(b.min)}i style=width${Math.min(100,Math.max(0,b.stok)refB100)}%;background${c}iu style=left${Math.min(100,b.minrefB100)}%udiv
+  ${b.butuh0`div class=bt${kur' low'''}Perlu ${fmt(b.butuh)} ${esc(b.satuan)} untuk pesanan aktif${kur', stok kurang'''}div`''}divb class=sk-q${fmt(b.stok)}small${esc(b.satuan)}smallbdiv`}).join('')
+  'p class=sBelum ada bahan. Isi sheet bahan dan resep di Google Sheet.p';
+
+  terjual per menu 
+ const jual=d.stat.labels.map((l,i)=[l,d.stat.values[i]]).sort((a,b)=b[1]-a[1]),mx=Math.max(1,...jual.map(j=j[1]));
+ $('tJual').innerHTML=jual.lengthjual.map(([l,v])=`div class=jbspan${esc(l)}spandiv class=tri style=width${vmx100}%;background${warna(l)}idivb${v}bdiv`).join('')'p class=sBelum ada pcs yang selesai hari ini.p';
+
+  filter pill & daftar pesanan 
+ renderPesanan(baruIds);
+}
+
+const fmt=n=Number(n).toLocaleString('id-ID',{maximumFractionDigits2});
+function info(m,jenis){const e=$('notif');e.textContent=m;e.className='notif on'+(jenis==='warn'' warn''');clearTimeout(infoT);infoT=setTimeout(()=e.className='notif',12000)}
+function ubah(fn,id){google.script.run.withSuccessHandler(r={if(!r.ok)info(r.msg,'warn');busy=false;muat()}).withFailureHandler(gagal)[fn](token,id)}
+
+ batal oleh admin dan pemulihan pesanan QRIS yang batal otomatis 
+function batalAdmin(id){const p=dataPesanan.find(x=x.id===id);
+ const peringatan=p&&p.metode==='QRIS'' Pembeli sudah mengunggah bukti QRIS dana harus dikembalikan manual lewat WhatsApp.''';
+ if(!confirm('Batalkan pesanan '+id+(p' atas nama '+p.nama'')+' Stok menu dikembalikan.'+peringatan))return;
+ google.script.run.withSuccessHandler(r={busy=false;
+  if(!r.ok)info(r.msg,'warn');
+  else info(r.qris'Pesanan dibatalkan. Hubungi pembeli lewat WhatsApp untuk mengembalikan dana QRIS.''Pesanan dibatalkan. Stok menu sudah dikembalikan.',r.qris'warn''');
+  muat()})
+ .withFailureHandler(gagal).batalkanOlehAdmin(token,id)}
+function pulihkan(id){
+ google.script.run.withSuccessHandler(r={busy=false;
+  if(!r.ok)info(r.msg,'warn');
+  else info('Pesanan dipulihkan dan kembali ke tahap Diproses. Beri tahu pembeli lewat WhatsApp.');
+  muat()})
+ .withFailureHandler(gagal).pulihkanPesanan(token,id)}
+
+function undoStatus(id){
+ const p=dataPesanan.find(x=x.id===id);
+ if(!p)return;
+ const tujuan={SEDANG_DIPROSES'Menunggu konfirmasi',SIAP'Sedang diproses',SEDANG_DIKIRIM'Siap',SELESAI'Siap'}[p.status];
+ if(!tujuan)return;
+ let catatan='';
+ if(p.status==='SIAP')catatan='nnCatatan Bahan baku yang sudah terpotong tidak otomatis dikembalikan. Saat nanti menandai Selesai dibuat lagi, pilih Diambil dari stok jadi di kulkas agar bahan tidak terpotong dua kali.';
+ else if(p.status==='SEDANG_DIPROSES')catatan='nnBatas waktu konfirmasi akan diatur ulang agar pesanan tidak langsung batal otomatis.';
+ if(!confirm('Kembalikan status pesanan '+id+' ke tahap '+tujuan+''+catatan))return;
+ google.script.run.withSuccessHandler(r={busy=false;
+  if(!r.ok)info(r.msg,'warn');
+  else info('Status pesanan '+id+' dikembalikan ke '+tujuan+'.',r.dari==='SIAP''warn''');
+  muat()})
+ .withFailureHandler(gagal).mundurkanStatus(token,id);
+}
+ penutup lembar dan jendela bukti bayar (gambar dimuat lewat server, link Drive tidak dibuka langsung) 
+let buktiId='';
+function tutupOv(){['ovStok','ovPass','ovLap','ovQr','ovQris','ovLogo','ovBahan','ovSiap','ovBukti','ovWaAdmin'].forEach(i=$(i).style.display='none');buktiId='';$('buktiImg').removeAttribute('src')}
+function lihatBukti(id){buktiId=id;
+ const p=dataPesanan.find(x=x.id===id);
+ $('buktiInfo').textContent=pp.id+' atas nama '+p.nama+', total '+rp(p.total)id;
+ $('buktiImg').style.display='none';$('buktiImg').removeAttribute('src');
+ $('buktiMsg').style.color='var(--mut)';$('buktiMsg').textContent='Memuat bukti...';
+ $('ovBukti').style.display='flex';
+ google.script.run.withSuccessHandler(r={if(buktiId!==id)return;  jendela sudah ditutup atau pindah ke pesanan lain
+   if(!r.ok){$('buktiMsg').style.color='var(--merah)';$('buktiMsg').textContent=r.msg;return}
+   $('buktiMsg').textContent='';$('buktiImg').src=r.data;$('buktiImg').style.display='inline-block'})
+ .withFailureHandler(e={if(buktiId===id){$('buktiMsg').style.color='var(--merah)';$('buktiMsg').textContent='Gagal memuat bukti. Coba lagi.'}gagal(e)}).getBukti(token,id)}
+
+ pesanan selesai dibuat pilih sumber produk, bahan terpotong otomatis 
+function siapReset(){siapPaksa=false;$('siapKurang').className='kurang hid';$('siapMsg').textContent='';$('siapOk').textContent='Tandai siap'}
+function bukaSiap(id){siapId=id;siapReset();const p=dataPesanan.find(x=x.id===id);
+ $('siapInfo').textContent=pp.id+' atas nama '+p.nama+' '+p.items.map(i=i.qty+' '+i.rasa).join(', ')+'.'id;
+ document.querySelector('input[name=siapMode][value=baru]').checked=true;$('siapOk').disabled=false;$('ovSiap').style.display='flex'}
+function siapKirim(){const mode=siapPaksa'paksa'document.querySelector('input[name=siapMode]checked').value;$('siapOk').disabled=true;$('siapMsg').textContent='';
+ google.script.run.withSuccessHandler(r={$('siapOk').disabled=false;
+  if(r.ok){tutupOv();if(r.tanpaResep&&r.tanpaResep.length)info('Resep belum diisi untuk '+[...new Set(r.tanpaResep)].join(', ')+'. Bahan menu itu tidak terpotong.','warn');busy=false;muat();return}
+  if(r.kode==='BAHAN_KURANG'){siapPaksa=true;$('siapKurang').innerHTML='bBahan tidak cukupbbr'+r.kurang.map(k=esc(k.nama)+' butuh '+fmt(k.butuh)+' '+esc(k.satuan)+', sisa '+fmt(k.sisa)).join('br')+'brJika dilanjutkan, stok bahan dikurangi sampai 0.';$('siapKurang').className='kurang';$('siapOk').textContent='Tetap lanjut';return}
+  $('siapMsg').textContent=r.msg'Gagal menyimpan.';busy=false;muat()})
+ .withFailureHandler(e={$('siapOk').disabled=false;gagal(e)}).siapkanPesanan(token,siapId,mode)}
+
+ kelola stok bahan 
+function bukaBahan(){$('fBahan').innerHTML=dataBahan.lengthdataBahan.map(b={const i=esc(b.id);return `div class=srdiv class=snspan class=dot sq style=--c#D9B87Aspandivb${esc(b.nama)}bsmallSisa span id=bk${i}${fmt(b.stok)}span ${esc(b.satuan)}smalldivdivlabelTambahkurangiinput type=number step=any id=bt${i} value=0labellabelStok mininput type=number step=any min=0 id=bm${i} value=${b.min}labelbutton class=btn onclick=simpanBahan('${i}',this)Simpanbuttondiv`}).join('')'p class=sBelum ada bahan. Isi sheet bahan di Google Sheet.p';$('ovBahan').style.display='flex'}
+function simpanBahan(id,btn){btn.disabled=true;
+ google.script.run.withSuccessHandler(r={btn.disabled=false;if(!r.ok){alert(r.msg);return}
+  $('bk'+id).textContent=fmt(r.stok);$('bt'+id).value=0;btn.textContent='Tersimpan';setTimeout(()=btn.textContent='Simpan',1200);busy=false;muat()})
+ .withFailureHandler(e={btn.disabled=false;gagal(e)}).ubahBahan(token,id,$('bt'+id).value,$('bm'+id).value)}
+function menuTutup(){$('more').open=false}
+document.addEventListener('click',e={const m=$('more');if(m&&m.open&&!m.contains(e.target))m.open=false});
+document.addEventListener('keydown',e={if(e.key==='Escape'){tutupOv();menuTutup()}});
+
+function bukaStok(){$('fStok').innerHTML=dataStok.map(s={const i=esc(s.id);return `div class=srdiv class=snspan class=dot style=--c${warna(s.rasa)}spandivb${esc(s.rasa)}bsmallSisa span id=sk${i}${s.sisa}spansmalldivdivlabelTambahkurangiinput type=number id=tb${i} value=0 min=-1000 max=1000labellabelStok mininput type=number id=mn${i} value=${s.min} min=0 max=999labelbutton class=btn onclick=simpanStok('${i}',this)Simpanbuttondiv`}).join('');$('ovStok').style.display='flex'}
+function simpanStok(id,btn){btn.disabled=true;
+ google.script.run.withSuccessHandler(r={btn.disabled=false;if(!r.ok){alert(r.msg);return}
+  $('sk'+id).textContent=r.sisa;$('tb'+id).value=0;btn.textContent='Tersimpan';setTimeout(()=btn.textContent='Simpan',1200);busy=false;muat()})
+ .withFailureHandler(e={btn.disabled=false;gagal(e)}).ubahStok(token,id,$('tb'+id).value,$('mn'+id).value)}
+function bukaQris(){qrisData='';$('qrisFile').value='';$('qrisPrev').style.display='none';$('qrisSimpan').disabled=true;$('qrisMsg').textContent='';
+ $('qrisStatus').textContent=adaQris'QRIS sudah terpasang. Unggah gambar baru untuk menggantinya.''Belum ada QRIS. Pembeli diminta mengambil kode di kasir.';
+ $('qrisHapus').style.display=adaQris'''none';$('ovQris').style.display='flex'}
+function pilihQris(inp){const f=inp.files[0];qrisData='';$('qrisPrev').style.display='none';$('qrisSimpan').disabled=true;if(!f)return;
+ const img=new Image,fr=new FileReader;
+ fr.onload=()={img.onload=()={const k=Math.min(1,1000Math.max(img.width,img.height)),c=document.createElement('canvas');
+  c.width=Math.round(img.widthk);c.height=Math.round(img.heightk);c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+  qrisData=c.toDataURL('imagejpeg',.92);$('qrisPrev').src=qrisData;$('qrisPrev').style.display='block';$('qrisSimpan').disabled=false;$('qrisMsg').textContent=''};
+  img.onerror=()={$('qrisMsg').textContent='File harus berupa gambar.'};img.src=fr.result};fr.readAsDataURL(f)}
+function simpanQris(){if(!qrisData)return;const b=$('qrisSimpan'),m=$('qrisMsg');b.disabled=true;m.style.color='var(--merah)';m.textContent='Menyimpan...';
+ google.script.run.withSuccessHandler(r={if(!r.ok){m.textContent=r.msg;b.disabled=false;return}adaQris=true;m.style.color='var(--hijau)';m.textContent='QRIS tersimpan.';$('qrisStatus').textContent='QRIS sudah terpasang.';$('qrisHapus').style.display='';qrisData='';$('qrisFile').value='';$('qrisPrev').style.display='none'})
+ .withFailureHandler(e={b.disabled=false;m.textContent='Gagal menyimpan. Coba lagi.';gagal(e)}).aturQris(token,qrisData)}
+function hapusQris(){if(!confirm('Hapus QRIS Pembeli akan diminta mengambil kode di kasir.'))return;
+ google.script.run.withSuccessHandler(r={adaQris=false;bukaQris()}).withFailureHandler(gagal).hapusQris(token)}
+
+function bukaLogo(){logoData='';$('logoFile').value='';$('logoSimpan').disabled=true;$('logoMsg').textContent='';
+ const pv=$('logoPrev');
+ if(logoId){pv.src=logoSrc(logoId);pv.style.display='block'}else{pv.style.display='none';pv.removeAttribute('src')}
+ $('logoStatus').textContent=logoId'Logo sudah terpasang. Unggah gambar baru untuk menggantinya.''Belum ada logo khusus. Saat ini menggunakan ikon bawaan.';
+ $('logoHapus').style.display=logoId'''none';$('ovLogo').style.display='flex'}
+function pilihLogo(inp){const f=inp.files[0];logoData='';$('logoSimpan').disabled=true;if(!f)return;
+ const img=new Image,fr=new FileReader;
+ fr.onload=()={img.onload=()={const k=Math.min(1,512Math.max(img.width,img.height)),c=document.createElement('canvas');
+  c.width=Math.round(img.widthk);c.height=Math.round(img.heightk);c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+  let out=f.type==='imagepng'c.toDataURL('imagepng')c.toDataURL('imagejpeg',.9);
+  if(out.length1500000)out=c.toDataURL('imagejpeg',.9);
+  logoData=out;$('logoPrev').src=logoData;$('logoPrev').style.display='block';$('logoSimpan').disabled=false;$('logoMsg').textContent=''};
+  img.onerror=()={$('logoMsg').textContent='File harus berupa gambar.'};img.src=fr.result};fr.readAsDataURL(f)}
+function simpanLogo(){if(!logoData)return;const b=$('logoSimpan'),m=$('logoMsg');b.disabled=true;m.style.color='var(--merah)';m.textContent='Menyimpan...';
+ google.script.run.withSuccessHandler(r={if(!r.ok){m.textContent=r.msg;b.disabled=false;return}
+  syncLogo(r.id);m.style.color='var(--hijau)';m.textContent='Logo tersimpan dan langsung tersinkronisasi.';
+  $('logoStatus').textContent='Logo sudah terpasang.';$('logoHapus').style.display='';logoData='';$('logoFile').value=''})
+ .withFailureHandler(e={b.disabled=false;m.textContent='Gagal menyimpan. Coba lagi.';gagal(e)}).aturLogo(token,logoData)}
+function hapusLogo(){if(!confirm('Hapus logo khusus Tampilan akan kembali ke ikon bawaan di halaman admin dan pembeli.'))return;
+ google.script.run.withSuccessHandler(r={syncLogo('');bukaLogo()}).withFailureHandler(gagal).hapusLogo(token)}
+
+function bukaPass(){['pLama','pBaru','pUlang'].forEach(i=$(i).value='');$('pMsg').textContent='';$('ovPass').style.display='flex'}
+function bukaWaAdmin(){$('waAdminNomor').value=waAdminNomor;$('waAdminMsg').textContent='';$('ovWaAdmin').style.display='flex'}
+function simpanWaAdmin(){const v=$('waAdminNomor').value,b=$('waAdminSimpan'),m=$('waAdminMsg');b.disabled=true;m.style.color='var(--merah)';m.textContent='';
+ google.script.run.withSuccessHandler(r={b.disabled=false;if(!r.ok){m.textContent=r.msg;return}waAdminNomor=v.replace(Dg,'');m.style.color='var(--hijau)';m.textContent=waAdminNomor'Tersimpan.''Nomor disembunyikan dari halaman pembeli.'})
+ .withFailureHandler(e={b.disabled=false;gagal(e)}).aturWaAdmin(token,v)}
+function simpanPass(){const l=$('pLama').value,b=$('pBaru').value,u=$('pUlang').value,m=$('pMsg');m.style.color='var(--merah)';
+ if(b.length8){m.textContent='Password baru minimal 8 karakter.';return}
+ if(b!==u){m.textContent='Konfirmasi password tidak sama.';return}
+ google.script.run.withSuccessHandler(r={if(!r.ok){m.textContent=r.msg;return}m.style.color='var(--hijau)';m.textContent='Password berhasil diganti.';['pLama','pBaru','pUlang'].forEach(i=$(i).value='')}).withFailureHandler(gagal).gantiPassword(token,l,b)}
+function waLink(p){let n=String(p.wa).replace(Dg,'');if(n.startsWith('0'))n='62'+n.slice(1);else if(n.startsWith('8'))n='62'+n;
+ const t={MENUNGGU_KONFIRMASI'sedang menunggu konfirmasi pembayaran',SEDANG_DIPROSES'sedang kami buat',SIAP'sudah siap dan menunggu kurir',SEDANG_DIKIRIM'sedang dalam pengiriman',DITERIMA'sudah diterima. Terima kasih',SELESAI'sudah selesai. Terima kasih',DIBATALKAN'telah dibatalkan',DIBATALKAN_OTOMATIS'dibatalkan otomatis karena waktu konfirmasi habis'}[p.status]p.status;
+ return 'httpswa.me'+n+'text='+encodeURIComponent('Halo '+p.nama+', pesanan '+p.id+' '+t+'. Terima kasih - Cai Sereh Bang Nino')}
+function bukaLap(){$('ovLap').style.display='flex';lap('hari')}
+function lap(p){lapP=p;const m={hari'lh',minggu'lm',bulan'lb'};Object.keys(m).forEach(k=$(m[k]).className=k===p'on''');
+ $('lapIsi').textContent='Memuat...';$('lapAksi').innerHTML='';
+ google.script.run.withSuccessHandler(L={if(lapP!==p)return;
+  const r1=L.perRasa.map(x=`trtd${esc(x.rasa)}tdtd${x.qty}tdtd${rp(x.omzet)}tdtr`).join('')'trtd colspan=3Belum ada penjualan selesai.tdtr';
+  const r2=p==='hari''''h3Per harih3tabletrthTanggalththPcsththOmzetthtr'+L.perHari.map(x=`trtd${esc(x.tgl)}tdtd${x.cup}tdtd${rp(x.omzet)}tdtr`).join('')+'table';
+  $('lapIsi').innerHTML=`b${esc(L.judul)}bbrsmall${esc(L.dari)} sd ${esc(L.sampai)}smallpPesanan selesai b${L.jumlahPesanan}b &bull; Pcs b${L.cup}b &bull; Omzet b${rp(L.omzet)}bptabletrthMenuththPcsththOmzetthtr${r1}table${r2}`;
+  $('lapAksi').innerHTML='button class=btn onclick=ekspor()Ekspor ke Google Sheetsbutton'}).withFailureHandler(e={$('lapIsi').textContent='Gagal memuat laporan.';gagal(e)}).getLaporan(token,p)}
+function ekspor(){const p=lapP;$('lapAksi').textContent='Membuat laporan di Sheet...';
+ google.script.run.withSuccessHandler(r={$('lapAksi').innerHTML=`a href=${esc(r.url)} target=_blank rel=noopenerBuka di Sheetsaa href=${esc(r.xlsx)} target=_blank rel=noopenerUnduh Excelaa href=${esc(r.pdf)} target=_blank rel=noopenerUnduh PDFa`})
+ .withFailureHandler(e={$('lapAksi').textContent='Ekspor gagal. Coba lagi.';gagal(e)}).eksporLaporan(token,p)}
+function bukaQr(){$('ovQr').style.display='flex';$('qrBox').textContent='Membuat QR...';
+ google.script.run.withSuccessHandler(u={$('qrUrl').textContent=u;$('qrBox').innerHTML='';
+  try{new QRCode($('qrBox'),{textu,width260,height260,correctLevelQRCode.CorrectLevel.M})}catch(e){$('qrBox').textContent='QR gagal dibuat. Gunakan tautan di bawah.'}}).withFailureHandler(gagal).getUrlPembeli(token)}
+function toggleToko(){const ke=!tutup;if(ke&&!confirm('Tutup toko Pembeli tidak bisa memesan.'))return;
+ google.script.run.withSuccessHandler(r={busy=false;muat()}).withFailureHandler(gagal).setTokoTutup(token,ke)}
+renderLogo(store.get('logoId')'');
+if(typeof google!=='undefined'){
+ google.script.run.withSuccessHandler(syncLogo).withFailureHandler(()={}).getLogo();
+}
+script
+
+!-- Animasi GSAP + ScrollTrigger (tanpa Lenis di admin). Versi dipin, SRI dipasang. Jika gagal dimuat, dashboard tetap berfungsi. --
+script src=httpscdn.jsdelivr.netnpmgsap@3.15.1distgsap.min.js integrity=sha384-3vCAhD+a3BOliP3QqjQINn6ZWiZxoqu0WFxX5ZQZgqekDZuSb1mJBrrLMmu94H8f crossorigin=anonymous referrerpolicy=no-referrerscript
+script src=httpscdn.jsdelivr.netnpmgsap@3.15.1distScrollTrigger.min.js integrity=sha384-H2WL1iyjKQQ7MTHU2hskZKNHTYWWDKgKE1vCNnaWY8An2ESTh23KNfTp8XS3j crossorigin=anonymous referrerpolicy=no-referrerscript
+script
+(function(){
+ if(typeof gsap==='undefined'typeof ScrollTrigger==='undefined')return;
+ if(window.matchMedia&&matchMedia('(prefers-reduced-motion reduce)').matches)return;
+ gsap.registerPlugin(ScrollTrigger);
+ let siap=false,pertama=true,tSegar=null;
+
+ function pecah(el){
+  if(!el.dataset.kata){
+   const t=el.textContent.trim();
+   if(!t)return[];
+   el.textContent='';
+   t.split(s+).forEach((w,i,a)={
+    const s=document.createElement('span');s.className='kt';s.textContent=w;el.appendChild(s);
+    if(ia.length-1)el.appendChild(document.createTextNode(' '));
+   });
+   el.dataset.kata='1';
+  }
+  return Array.from(el.querySelectorAll('.kt'));
+ }
+ function judul(el){
+  if(el.dataset.kata)return;
+  const k=pecah(el);
+  if(!k.length)return;
+  gsap.from(k,{autoAlpha0,y16,duration.6,ease'power3.out',stagger.07,scrollTrigger{triggerel,start'top 90%',oncetrue}});
+ }
+
+  layar login (terlihat saat halaman dibuka) 
+ try{
+  document.querySelectorAll('#loginBox .mast h1 .a,#loginBox .mast h1 .b').forEach(judul);
+  gsap.from('#logoL,#loginBox .mast p',{autoAlpha0,y-14,duration.6,ease'power3.out',stagger.1,clearProps'transform,opacity,visibility'});
+  gsap.from('#loginBox .login',{autoAlpha0,y20,duration.6,delay.2,ease'power3.out',clearProps'transform,opacity,visibility'});
+ }catch(e){}
+
+ window.FX={
+   dipanggil sekali per login, setelah adminBox tampil 
+  masuk(){
+   pertama=true;
+   try{
+    if(!siap){
+     siap=true;
+     document.querySelectorAll('#adminBox .hd h2').forEach(judul);
+     gsap.from('.reg .rg',{autoAlpha0,y16,duration.5,stagger.08,ease'power3.out',clearProps'transform,opacity,visibility'});
+    }
+    ScrollTrigger.refresh();
+   }catch(e){}
+  },
+   dipanggil setelah daftar pesanan dirender ulang render pertama animasikan semua, sesudahnya hanya tiket baru 
+  tiket(){
+   try{
+    const semua=gsap.utils.toArray('#tPes .tk');
+    const pilih=pertamasemua.slice(0,18)semua.filter(e=e.classList.contains('baru'));
+    pertama=false;
+    if(pilih.length)gsap.from(pilih,{autoAlpha0,y22,duration.5,ease'power3.out',stagger.05,clearProps'transform,opacity,visibility'});
+     tinggi halaman berubah saat data masuk hitung ulang posisi judul yang belum muncul 
+    if(ScrollTrigger.getAll().length){clearTimeout(tSegar);tSegar=setTimeout(()=ScrollTrigger.refresh(),120)}
+   }catch(e){}
+  }
+ };
+})();
+script
+bodyhtml
